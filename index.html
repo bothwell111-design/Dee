@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Dee 💘</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(to bottom right, #ff9a9e, #ff4d6d);
+    color: white;
+    overflow: hidden;
+}
+
+.container {
+    margin-top: 60px;
+}
+
+img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 5px solid white;
+    object-fit: cover;
+}
+
+h1 {
+    font-size: 40px;
+}
+
+button {
+    font-size: 22px;
+    padding: 15px 40px;
+    margin: 20px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background-color: #00ff88;
+}
+
+#noBtn {
+    background-color: #ff3333;
+}
+
+#celebrate {
+    display: none;
+    font-size: 45px;
+    margin-top: 100px;
+}
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+</style>
+</head>
+<body>
+
+<audio autoplay loop>
+    <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <img src="dee.jpg" alt="Dee">
+    <h1>Dee… ❤️</h1>
+    <p>Out of 8 billion people…</p>
+    <p>I choose YOU.</p>
+    <h2>Will you be my Valentine? 💘</h2>
+
+    <button id="yesBtn" onclick="yesClicked()">YES</button>
+    <button id="noBtn" onclick="noClicked()">NO</button>
+</div>
+
+<div id="celebrate">
+🎆💖 SHE SAID YES 💖🎆<br>
+Best decision ever 😌❤️<br>
+Love, YOUR_NAME
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+let noSize = 1;
+
+function noClicked() {
+    alert("⚠️ Warning: Incorrect Selection");
+    alert("⚠️ Virus Activated: HeartBreak.exe");
+    alert("⚠️ The answer you have given is not compatible with the question asked.");
+
+    noSize -= 0.2;
+    document.getElementById("noBtn").style.transform = "scale(" + noSize + ")";
+
+    if (noSize <= 0.2) {
+        document.getElementById("noBtn").style.display = "none";
+    }
+}
+
+function yesClicked() {
+    document.body.style.background = "black";
+    document.querySelector(".container").style.display = "none";
+    document.getElementById("celebrate").style.display = "block";
+    startFireworks();
+}
+
+// Simple Fireworks
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function startFireworks() {
+    setInterval(() => {
+        for (let i = 0; i < 50; i++) {
+            particles.push({
+                x: canvas.width / 2,
+                y: canvas.height / 2,
+                dx: (Math.random() - 0.5) * 10,
+                dy: (Math.random() - 0.5) * 10,
+                life: 100
+            });
+        }
+    }, 500);
+}
+
+function animate() {
+    ctx.fillStyle = "rgba(0,0,0,0.2)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach((p, index) => {
+        p.x += p.dx;
+        p.y += p.dy;
+        p.life--;
+
+        ctx.fillStyle = "hsl(" + Math.random()*360 + ",100%,50%)";
+        ctx.fillRect(p.x, p.y, 4, 4);
+
+        if (p.life <= 0) particles.splice(index, 1);
+    });
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
